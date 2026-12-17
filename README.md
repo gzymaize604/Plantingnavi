@@ -2,7 +2,7 @@
 
 GECA-Net predicts crop phenotypes from genotype markers and daily weather. PlantingNavi provides analyses of spatial variation, environment-specific haplotype contrasts and gene contributions at fixed locations.
 
-[PlantingNavi web application](http://www.plantnavi.cn:8081) · [中文说明](#中文说明)
+[PlantingNavi web application](http://www.plantnavi.cn:8081)
 
 ## Run the 2023 maize ear weight example
 
@@ -40,19 +40,3 @@ For [01 · GECA-Net](01.GECA-Net/), the full [requirements.txt](requirements.txt
 - **04** reads its own copy of the 95th percentile across sowing dates (`input/maize_2023_EW_P95.csv`), the gene list and haplotype assignments. The historical output name `line_site_q95.parquet` uses Q95 for the same percentile.
 
 To run a single analysis or use your own data, follow the corresponding module guide. For new GECA-Net predictions, keep `line_id`, `lat`, `lon`, `sowing_date` and the predicted trait column, such as `EW_mean` or `YPP_mean`. Group each genotype's rows together and analyze one crop, trait and year at a time.
-
-The analyses describe associations with model predictions and do not establish causal gene effects. Full study datasets, trained weights, marker selection, GWAS, plotting scripts and web application source code are outside this release.
-
-## 中文说明
-
-在项目根目录运行 `python example.py`，即可用 2023 年玉米穗重（EW）的预测数据依次运行 **02、03、04**。无需参数，也无需训练 01 的 GECA-Net 模型。首次运行前请按上方 [Setup](#setup) 安装分析依赖。
-
-| 模块 | 输入 | 主要结果 |
-| --- | --- | --- |
-| [02 曲面特征](02.Surface-based%20features/) | 1 份逐播期预测汇总表 | 每个材料 7 张曲面，每张提取 7 个几何特征和 5 个形状主成分得分，共 84 项 |
-| [03 环境特异性单倍型对比](03.Environment-specific%20haplotype%20contrasts/) | 逐播期预测、单倍型指派、群体结构、亲缘矩阵和逐日气象，共 5 份 | 先在 391 个地点 × 42 个播期估计各单倍型相对 Hap1 的效应，再用本次生成的效应表计算气象相关性 |
-| [04 固定地点的单倍型贡献](04.Haplotype%20contributions%20at%20fixed%20locations/) | P95 曲面、基因清单、单倍型指派，共 3 份 | 按材料划分五折选择岭回归惩罚参数，将 410,550 个预测值分解为地点均值、3 个基因的贡献和残差 |
-
-每个模块从自己的 `input/` 读取数据，结果写入同级 `result/`。脚本启动前会检查 9 份输入，缺少文件时会列出路径。**重复运行会更新同名结果**，02、03、04 分别生成 3、5、5 份文件。单独运行某个模块或更换数据时，请参阅对应目录的 README。
-
-[01 GECA-Net](01.GECA-Net/) 的训练与预测需另行运行。单倍型分析反映的是与预测表型的统计关联，不能直接解释为基因功能验证。
