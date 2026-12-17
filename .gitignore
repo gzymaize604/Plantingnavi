@@ -1,0 +1,28 @@
+# Track source files and only the nine inputs used by the maize EW example.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/example.py
+!/01.GECA-Net/
+!/02.Surface-based features/
+!/03.Environment-specific haplotype contrasts/
+!/04.Haplotype contributions at fixed locations/
+!/*/README.md
+!/*/*.py
+
+!/02.Surface-based features/input/
+!/02.Surface-based features/input/maize_2023_EW_summary.csv
+!/03.Environment-specific haplotype contrasts/input/
+!/03.Environment-specific haplotype contrasts/input/assignments.tsv
+!/03.Environment-specific haplotype contrasts/input/pcs.tsv
+!/03.Environment-specific haplotype contrasts/input/kinship.tsv
+!/03.Environment-specific haplotype contrasts/input/maize_2023_EW_predictions.parquet
+!/03.Environment-specific haplotype contrasts/input/maize_2023_weather.parquet
+!/04.Haplotype contributions at fixed locations/input/
+!/04.Haplotype contributions at fixed locations/input/maize_2023_EW_P95.csv
+!/04.Haplotype contributions at fixed locations/input/known_genes.tsv
+!/04.Haplotype contributions at fixed locations/input/haplotype_assignments.tsv
+
+# Generated results stay local.
+/*/result/
